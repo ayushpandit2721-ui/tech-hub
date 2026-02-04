@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Hub | Aayush Pandey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0a0a0a 100%);
+        }
+        
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+        
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 255, 255, 0.2);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 0, 255, 0.15);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+        
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: rgba(0, 255, 136, 0.2);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(6px, 9999px, 18px, 0); }
+            40% { clip: rect(68px, 9999px, 89px, 0); }
+            60% { clip: rect(12px, 9999px, 6px, 0); }
+            80% { clip: rect(54px, 9999px, 35px, 0); }
+            100% { clip: rect(89px, 9999px, 12px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(4px, 9999px, 82px, 0); }
+            40% { clip: rect(78px, 9999px, 12px, 0); }
+            60% { clip: rect(23px, 9999px, 67px, 0); }
+            80% { clip: rect(91px, 9999px, 43px, 0); }
+            100% { clip: rect(12px, 9999px, 76px, 0); }
+        }
+        
+        /* Card Hover Effects */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.1);
+        }
+        
+        /* Button Glow */
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .glow-btn:hover::before {
+            left: 100%;
+        }
+        
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+        
+        /* Social Icons */
+        .social-icon {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(360deg);
+            border-color: #00ffff;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Typing Animation */
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #00ffff;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ffff }
+        }
+        
+        /* Pulse Ring */
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00ffff, #ff00ff);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-orbitron text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                TECH HUB
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+            <button onclick="toggleMenu()" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 border-t border-white/10">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block hover:text-cyan-400">Home</a>
+                <a href="#about" class="block hover:text-cyan-400">About</a>
+                <a href="#contact" class="block hover:text-cyan-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="reveal active">
+                <div class="inline-block mb-6 relative">
+                    <div class="pulse-ring w-32 h-32 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="pulse-ring w-32 h-32 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" style="animation-delay: 0.5s"></div>
+                    <div class="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-4xl font-bold font-orbitron relative z-10 border-4 border-white/20">
+                        TH
+                    </div>
+                </div>
+                
+                <h1 class="font-orbitron text-5xl md:text-7xl font-black mb-4 glitch" data-text="TECH HUB">
+                    TECH HUB
+                </h1>
+                
+                <div class="h-8 mb-8">
+                    <p class="text-xl md:text-2xl text-cyan-400 typing inline-block">
+                        Innovation • Technology • Future
+                    </p>
+                </div>
+                
+                <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
+                    Welcome to the digital nexus where technology meets creativity. Curated by Aayush Pandey, 
+                    Tech Hub is your gateway to cutting-edge tech insights, digital trends, and innovative solutions.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://pin.it/EZIz3BxRN" target="_blank" class="glow-btn px-8 py-4 bg-gradient-to-r from-red-600 to-red-800 rounded-full font-bold text-white flex items-center gap-2">
+                        <i class="fab fa-pinterest text-xl"></i>
+                        Visit Pinterest
+                    </a>
+                    <a href="#contact" class="glow-btn px-8 py-4 border-2 border-cyan-400 rounded-full font-bold text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-cyan-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="font-orbitron text-4xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                        About Tech Hub
+                    </h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Tech Hub is a curated digital space dedicated to exploring the frontiers of technology. 
+                        From the latest gadgets to software innovations, we bring you content that matters in 
+                        the rapidly evolving tech landscape.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10 hover:border-cyan-400/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Tech Trends</h3>
+                                <p class="text-sm text-gray-400">Latest in technology & innovation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10 hover:border-purple-400/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Digital Insights</h3>
+                                <p class="text-sm text-gray-400">Deep dives into digital transformation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10 hover:border-pink-400/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Future Tech</h3>
+                                <p class="text-sm text-gray-400">Emerging technologies & predictions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl blur-2xl opacity-30"></div>
+                    <div class="profile-card rounded-2xl p-8 relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center text-2xl font-bold">
+                                AP
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl">Aayush Pandey</h3>
+                                <p class="text-cyan-400">Curator & Tech Enthusiast</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                                <span>Varanasi, Uttar Pradesh, India</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-graduation-cap text-cyan-400"></i>
+                                <span>B.Tech Student (4th Year)</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-code text-cyan-400"></i>
+                                <span>MERN Stack Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-black/30">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="reveal text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 transition-all hover:transform hover:scale-105">
+                    <div class="text-4xl font-orbitron font-bold text-cyan-400 mb-2 counter" data-target="1000">0</div>
+                    <div class="text-gray-400">Tech Pins</div>
+                </div>
+                <div class="reveal text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-purple-400/50 transition-all hover:transform hover:scale-105" style="transition-delay: 0.1s">
+                    <div class="text-4xl font-orbitron font-bold text-purple-400 mb-2 counter" data-target="500">0</div>
+                    <div class="text-gray-400">Followers</div>
+                </div>
+                <div class="reveal text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-pink-400/50 transition-all hover:transform hover:scale-105" style="transition-delay: 0.2s">
+                    <div class="text-4xl font-orbitron font-bold text-pink-400 mb-2 counter" data-target="50">0</div>
+                    <div class="text-gray-400">Boards</div>
+                </div>
+                <div class="reveal text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-yellow-400/50 transition-all hover:transform hover:scale-105" style="transition-delay: 0.3s">
+                    <div class="text-4xl font-orbitron font-bold text-yellow-400 mb-2 counter" data-target="100">0</div>
+                    <div class="text-gray-400">Daily Views</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="reveal text-center mb-12">
+                <h2 class="font-orbitron text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                    Connect With Tech Hub
+                </h2>
+                <p class="text-gray-400">Reach out for collaborations, tech discussions, or just to say hello!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Contact Card -->
+                <div class="reveal profile-card rounded-2xl p-8">
+                    <h3 class="font-orbitron text-2xl font-bold mb-6 text-cyan-400">Contact Info</h3>
+                    
+                    <div class="space-y-6">
+                        <a href="tel:7897220752" class="flex items-center gap-4 p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Phone</p>
+                                <p class="font-bold text-lg">+91 7897220752</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://instagram.com/Aayush Pandey" target="_blank" class="flex items-center gap-4 p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 group-hover:scale-110 transition-transform">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Instagram</p>
+                                <p class="font-bold text-lg">@Aayush Pandey</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://pin.it/EZIz3BxRN" target="_blank" class="flex items-center gap-4 p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+                                <i class="fab fa-pinterest text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Pinterest</p>
+                                <p class="font-bold text-lg">Tech Hub Profile</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Connect -->
+                <div class="reveal profile-card rounded-2xl p-8 flex flex-col justify-center">
+                    <h3 class="font-orbitron text-2xl font-bold mb-6 text-purple-400">Quick Connect</h3>
+                    <p class="text-gray-300 mb-8">
+                        Prefer social media? Click any icon below to connect instantly across platforms.
+                    </p>
+                    
+                    <div class="flex justify-center gap-6 flex-wrap">
+                        <a href="https://pin.it/EZIz3BxRN" target="_blank" class="social-icon text-red-500" title="Pinterest">
+                            <i class="fab fa-pinterest text-2xl"></i>
+                        </a>
+                        <a href="https://instagram.com/Aayush Pandey" target="_blank" class="social-icon text-pink-500" title="Instagram">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="tel:7897220752" class="social-icon text-green-500" title="Phone">
+                            <i class="fas fa-phone text-2xl"></i>
+                        </a>
+                        <a href="#" class="social-icon text-blue-500" title="LinkedIn">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="#" class="social-icon text-gray-300" title="GitHub">
+                            <i class="fab fa-github text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="reveal text-center p-8 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-white/10">
+                <h3 class="font-orbitron text-2xl font-bold mb-4">Ready to Collaborate?</h3>
+                <p class="text-gray-300 mb-6">Let's build something amazing together in the tech space.</p>
+                <a href="tel:7897220752" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full font-bold hover:shadow-lg hover:shadow-cyan-500/50 transition-all transform hover:scale-105">
+                    <i class="fas fa-rocket"></i>
+                    Start a Project
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 border-t border-white/10 py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="font-orbitron text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4">
+                TECH HUB
+            </div>
+            <p class="text-gray-400 mb-4">Curated by Aayush Pandey</p>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="https://pin.it/EZIz3BxRN" target="_blank" class="text-gray-400 hover:text-red-500 transition-colors">
+                    <i class="fab fa-pinterest text-xl"></i>
+                </a>
+                <a href="https://instagram.com/Aayush Pandey" target="_blank" class="text-gray-400 hover:text-pink-500 transition-colors">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+            </div>
+            <p class="text-sm text-gray-600">
+                © 2024 Tech Hub. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> by Aayush Pandey
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function reveal() {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', reveal);
+        reveal();
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        }
+        
+        // Trigger counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        
+        counters.forEach(counter => observer.observe(counter));
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Dynamic Year
+        document.querySelector('footer p').innerHTML = 
+            `© ${new Date().getFullYear()} Tech Hub. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> by Aayush Pandey`;
+    </script>
+</body>
+</html>
